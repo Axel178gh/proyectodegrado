@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bienvenida</title>
+
+<style>
+/* ===== ESTILO GENERAL ===== */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#7c3aed,#2563eb,#06b6d4);
+  font-family:'Segoe UI', sans-serif;
+  overflow:hidden;
+}
+
+/* ===== TARJETA DE BIENVENIDA ===== */
+.bienvenida{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  padding:70px;
+  border-radius:30px;
+  text-align:center;
+  color:white;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
+  animation:aparecer 1.5s ease;
+}
+
+/* ===== TEXTO ===== */
+.bienvenida h1{
+  font-size:56px;
+  margin:0;
+  letter-spacing:1px;
+}
+
+.bienvenida p{
+  font-size:22px;
+  margin-top:15px;
+  opacity:.9;
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes aparecer{
+  from{
+    transform:scale(.6);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bienvenida">
+  <h1 id="titulo">Bienvenido</h1>
+  <p>Proyecto de Grado</p>
+</div>
+
+<script>
+/* ===== DECLARACIÓN DE VARIABLES ===== */
+let nombreUsuario;
+
+/* ===== PEDIR NOMBRE ===== */
+nombreUsuario = prompt(
+  "👋 Bienvenido/a\n\nPor favor, ingresa tu nombre:"
+);
+
+/* ===== VALIDACIÓN ===== */
+if (nombreUsuario === null || nombreUsuario.trim() === "") {
+  nombreUsuario = "Invitado";
+}
+
+/* ===== GUARDAR NOMBRE ===== */
+localStorage.setItem("usuario", nombreUsuario);
+
+/* ===== MOSTRAR BIENVENIDA ===== */
+document.getElementById("titulo").innerText =
+  "Bienvenido, " + nombreUsuario;
+
+/* ===== ESPERAR 5 SEGUNDOS Y REDIRIGIR ===== */
+setTimeout(function(){
+  window.location.href = "inicio.html";
+}, 5000);
+</script>
+
+</body>
+</html>

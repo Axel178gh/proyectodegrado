@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejercicios Interactivos</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+input[type="text"]{
+  padding:8px;
+  width:100%;
+  margin:6px 0;
+}
+button{
+  padding:8px 14px;
+  background:#0b5fff;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.result{
+  margin-top:6px;
+  font-weight:bold;
+}
+.correcto{color:green;}
+.incorrecto{color:red;}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+  <div class="brand">
+    <div class="logo">UD</div>
+    <h1>Ejercicios Interactivos</h1>
+  </div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="excel.html">Excel</a>
+    <a href="powerpoint.html">PowerPoint</a>
+    <a href="Juegos.html">Juegos Interativos de Excel y Powers Point</a>
+    <a href="videos.html">Videos</a>
+  </nav>
+</div>
+</header>
+
+<div class="container">
+
+<!-- ================= EXCEL ================= -->
+<section class="card">
+<h2>Ejercicios Interactivos de Excel</h2>
+
+<!-- EJERCICIO 1 -->
+<p><strong>1.</strong> ¿Qué símbolo se usa para iniciar una fórmula en Excel?</p>
+<input type="text" id="ex1">
+<button onclick="verificar('ex1','=','r1')">Verificar</button>
+<div id="r1" class="result"></div>
+
+<!-- EJERCICIO 2 -->
+<p><strong>2.</strong> ¿Qué función se usa para sumar un rango de celdas?</p>
+<input type="text" id="ex2">
+<button onclick="verificar('ex2','SUMA','r2')">Verificar</button>
+<div id="r2" class="result"></div>
+
+<!-- EJERCICIO 3 -->
+<p><strong>3.</strong> Escribe la función para calcular el promedio.</p>
+<input type="text" id="ex3">
+<button onclick="verificar('ex3','PROMEDIO','r3')">Verificar</button>
+<div id="r3" class="result"></div>
+
+<!-- EJERCICIO 4 -->
+<p><strong>4.</strong> ¿Qué gráfico se usa para comparar cantidades?</p>
+<input type="text" id="ex4">
+<button onclick="verificar('ex4','BARRAS','r4')">Verificar</button>
+<div id="r4" class="result"></div>
+
+<!-- EJERCICIO 5 -->
+<p><strong>5.</strong> ¿Cómo se llama la intersección entre fila y columna?</p>
+<input type="text" id="ex5">
+<button onclick="verificar('ex5','CELDA','r5')">Verificar</button>
+<div id="r5" class="result"></div>
+
+<!-- EJERCICIO 6 -->
+<p><strong>6.</strong> ¿Qué función cuenta celdas con números?</p>
+<input type="text" id="ex6">
+<button onclick="verificar('ex6','CONTAR','r6')">Verificar</button>
+<div id="r6" class="result"></div>
+
+</section>
+
+<!-- ================= POWERPOINT ================= -->
+<section class="card">
+<h2>Ejercicios Interactivos de PowerPoint</h2>
+
+<!-- EJERCICIO 1 -->
+<p><strong>1.</strong> ¿Para qué sirve PowerPoint?</p>
+<input type="text" id="pp1">
+<button onclick="verificar('pp1','PRESENTACIONES','p1')">Verificar</button>
+<div id="p1" class="result"></div>
+
+<!-- EJERCICIO 2 -->
+<p><strong>2.</strong> ¿Cómo se llama la primera diapositiva?</p>
+<input type="text" id="pp2">
+<button onclick="verificar('pp2','PORTADA','p2')">Verificar</button>
+<div id="p2" class="result"></div>
+
+<!-- EJERCICIO 3 -->
+<p><strong>3.</strong> Regla que indica máximo 6 líneas por diapositiva.</p>
+<input type="text" id="pp3">
+<button onclick="verificar('pp3','6X6','p3')">Verificar</button>
+<div id="p3" class="result"></div>
+
+<!-- EJERCICIO 4 -->
+<p><strong>4.</strong> ¿Qué elemento visual mejora la comprensión?</p>
+<input type="text" id="pp4">
+<button onclick="verificar('pp4','IMAGENES','p4')">Verificar</button>
+<div id="p4" class="result"></div>
+
+<!-- EJERCICIO 5 -->
+<p><strong>5.</strong> ¿Qué se debe evitar: mucho o poco texto?</p>
+<input type="text" id="pp5">
+<button onclick="verificar('pp5','MUCHO','p5')">Verificar</button>
+<div id="p5" class="result"></div>
+
+<!-- EJERCICIO 6 -->
+<p><strong>6.</strong> ¿Qué ayuda a llamar la atención al presentar?</p>
+<input type="text" id="pp6">
+<button onclick="verificar('pp6','ANIMACIONES','p6')">Verificar</button>
+<div id="p6" class="result"></div>
+
+</section>
+
+</div>
+
+<footer>
+© Unidad Educativa Dolores Sucre
+</footer>
+
+<script>
+function verificar(idInput, respuesta, idResultado){
+  let valor = document.getElementById(idInput).value.toUpperCase().trim();
+  let resultado = document.getElementById(idResultado);
+
+  if(valor === respuesta){
+    resultado.innerHTML = "✅ Respuesta correcta";
+    resultado.className = "result correcto";
+  }else{
+    resultado.innerHTML = "❌ Intenta nuevamente";
+    resultado.className = "result incorrecto";
+  }
+}
+</script>
+
+</body>
+</html>
